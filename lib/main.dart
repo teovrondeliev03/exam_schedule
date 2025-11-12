@@ -12,10 +12,10 @@ class ExamApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Распоред за испити - 223101',
+      title: 'Распоред за испити - 225113',
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: const Color.fromARGB(255, 233, 58, 58),
+        colorSchemeSeed: const Color.fromARGB(255, 25, 14, 182),
       ),
       home: ExamListScreen(),
     );

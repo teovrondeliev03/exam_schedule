@@ -1,7 +1,8 @@
+// lib/widgets/exam_card.dart
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import '../models/exam.dart';
 import '../screens/exam_detail_screen.dart';
-import 'package:intl/intl.dart';
 
 class ExamCard extends StatelessWidget {
   final Exam exam;
@@ -13,81 +14,92 @@ class ExamCard extends StatelessWidget {
     final now = DateTime.now();
     final isPast = exam.dateTime.isBefore(now);
 
+    final dateStr = DateFormat('dd.MM.yyyy').format(exam.dateTime);
+    final timeStr = DateFormat('HH:mm').format(exam.dateTime);
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => ExamDetailScreen(exam: exam),
-          ),
+          MaterialPageRoute(builder: (_) => ExamDetailScreen(exam: exam)),
         );
       },
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: isPast
-                ? [Colors.grey[300]!, Colors.grey[100]!]
-                : [Colors.blueAccent, Colors.lightBlueAccent],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black26,
-              blurRadius: 6,
-              offset: const Offset(2, 4),
-            ),
-          ],
-        ),
-        child: ListTile(
-          contentPadding: const EdgeInsets.all(16),
-          leading: CircleAvatar(
-            radius: 28,
-            backgroundColor: Colors.white,
-            child: Icon(
-              isPast ? Icons.check_circle : Icons.schedule,
-              color: isPast ? Colors.green : Colors.blueAccent,
-              size: 30,
+      child: Card(
+        elevation: 6,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        margin: const EdgeInsets.all(8),
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: isPast
+                  ? [Colors.grey.shade200, Colors.grey.shade100]
+                  : [Colors.blue.shade400, Colors.lightBlue.shade200],
             ),
           ),
-          title: Text(
-            exam.subject,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-          subtitle: Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.calendar_today, size: 16, color: Colors.white),
-                    const SizedBox(width: 5),
-                    Text(
-                      DateFormat('dd.MM.yyyy – HH:mm').format(exam.dateTime),
-                      style: const TextStyle(color: Colors.white),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Top row: icon + subject
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 20,
+                    backgroundColor: Colors.lightGreenAccent,
+                    child: Icon(
+                      isPast ? Icons.check : Icons.school,
+                      color: isPast ? Colors.green : Colors.blueAccent,
                     ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Icon(Icons.location_on, size: 16, color: Colors.white),
-                    const SizedBox(width: 5),
-                    Text(
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      exam.subject,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        shadows: [Shadow(color: Colors.black26, blurRadius: 2)],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const Spacer(),
+              // Date/time
+              Row(
+                children: [
+                  const Icon(Icons.calendar_today, size: 14, color: Colors.black26),
+                  const SizedBox(width: 6),
+                  Text(dateStr, style: const TextStyle(color: Colors.black26, fontSize: 13)),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.access_time, size: 14, color: Colors.black26),
+                  const SizedBox(width: 6),
+                  Text(timeStr, style: const TextStyle(color: Colors.black26, fontSize: 13)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              // Rooms
+              Row(
+                children: [
+                  const Icon(Icons.room, size: 14, color: Colors.black26),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
                       exam.rooms.join(', '),
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: Colors.black26, fontSize: 13),
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
